@@ -1,3 +1,4 @@
+
 import { BrowserRouter, Routes, Route, useNavigate, Navigate } from 'react-router-dom'
 import { useState, useEffect } from 'react'
 import { login, register } from './api/auth'

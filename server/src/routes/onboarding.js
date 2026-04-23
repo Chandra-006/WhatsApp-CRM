@@ -107,11 +107,6 @@ router.post('/send-otp', auth, async (req, res) => {
 // Verifies OTP and completes onboarding process
 router.post('/verify-otp', auth, async (req, res) => {
   try {
-// ---------------- STEP 4: Verify OTP ----------------
-// POST /api/onboarding/verify-otp
-// Verifies OTP and completes onboarding process
-router.post('/verify-otp', auth, async (req, res) => {
-  try {
     const whatsappNumber = req.body.whatsappNumber?.trim()
     const { otp } = req.body
 
@@ -155,12 +150,6 @@ router.post('/verify-otp', auth, async (req, res) => {
     })
 
     res.json({ message: 'Verified successfully' })
-
-  } catch (err) {
-    res.status(500).json({ message: err.message })
-  }
-})
-
   } catch (err) {
     res.status(500).json({ message: err.message })
   }
