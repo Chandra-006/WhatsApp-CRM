@@ -1,315 +1,140 @@
-# WhatsApp CRM System
+# WhatsApp CRM (Mocked)
 
-A modern, full-stack CRM application for managing WhatsApp business communications, customer relationships, and automated messaging campaigns.
+A simplified WhatsApp CRM system that **simulates** onboarding, template creation, campaign sequencing, and messaging **without using external WhatsApp/Meta APIs**.
 
-## 🚀 Features
+## ✅ What this project covers
 
-- **User Authentication**: Secure registration and login system with JWT tokens
-- **Onboarding Flow**: Complete 4-step business setup process with OTP verification
-- **Dashboard**: Comprehensive overview with navigation to all modules
-- **Contact Management**: Full CRUD operations, search, tagging, and contact lists
-- **Message Templates**: Complete template management with live preview, categories, and variable support
-- **Automated Sequences**: Advanced 4-step sequence builder with template selection, recipient management, and scheduling
-- **Inbox Management**: Real-time conversation management with message threads, search, and filters
-- **WhatsApp Integration**: Mock WhatsApp Business API integration (ready for real API)
-- **Modern UI**: Beautiful, responsive interface built with Tailwind CSS and React
+- **Auth**: Register/Login with JWT stored in `localStorage`
+- **Onboarding (4 steps)**:
+  - Business details → Industry → Objectives (max 3) → OTP verification
+  - OTP is mocked (dev-only) and shown in UI/toast
+  - Backend simulates Meta verification outcome:
+    - 60% `connected`
+    - 25% `pending`
+    - 15% `failed`
+- **WhatsApp module**:
+  - Home checklist + objectives
+  - Integration status UI (Connected/Pending/Failed)
+  - Checklist updates are **persisted** to MongoDB
+- **Templates**:
+  - Create templates (header/body/footer/buttons, variables)
+  - Template status simulated on create:
+    - 70% `APPROVED`, 20% `PENDING`, 10% `REJECTED`
+  - List with search + pagination + view/delete
+- **Sequences**:
+  - 4-step builder (Basic Info → Select Templates → Define Delays → Add Recipients)
+  - List with pagination + view/delete + toggle + submit (mock run)
+- **Inbox**:
+  - Conversations + messages
+  - Sending a message persists to DB and triggers an auto-reply after 2 seconds (mock)
+- **Contacts**:
+  - List with search + pagination
+  - Create/delete (persisted)
 
-## 🛠️ Tech Stack
+## 🧱 Tech stack
 
-### Frontend
-- **React 18** - Modern React with hooks and functional components
-- **Vite** - Fast build tool and development server
-- **Tailwind CSS** - Utility-first CSS framework
-- **React Router** - Client-side routing
-- **Axios** - HTTP client for API calls
-- **React Hot Toast** - Notification system
+- **Frontend**: React + Vite + React Router + Axios + React Hot Toast
+- **Backend**: Node.js + Express + MongoDB (Mongoose)
 
-### Backend
-- **Node.js** - JavaScript runtime
-- **Express.js** - Web framework
-- **MongoDB** - NoSQL database
-- **JWT** - JSON Web Tokens for authentication
-- **bcrypt** - Password hashing (future implementation)
-- **CORS** - Cross-origin resource sharing
-
-## 📁 Project Structure
-
-```
-whatsapp-crm/
-├── client/                          # Frontend React application
-│   ├── public/
-│   ├── src/
-│   │   ├── api/                     # API service functions
-│   │   │   ├── auth.js             # Authentication API calls
-│   │   │   └── onboarding.js       # Onboarding API calls
-│   │   ├── components/             # Reusable React components
-│   │   │   ├── layout/             # Layout components
-│   │   │   └── ui/                 # UI components
-│   │   ├── context/                # React context providers
-│   │   ├── hooks/                  # Custom React hooks
-│   │   ├── pages/                  # Page components
-│   │   │   ├── auth/               # Login/Register pages
-│   │   │   ├── contacts/           # Contact management pages
-│   │   │   ├── dashboard/          # Dashboard page
-│   │   │   ├── inbox/              # Inbox management pages
-│   │   │   ├── onboarding/         # Onboarding flow pages
-│   │   │   ├── sequences/          # Sequence management pages
-│   │   │   ├── templates/          # Template management pages
-│   │   │   └── whatsapp/           # WhatsApp integration pages
-│   │   ├── utils/                  # Utility functions
-│   │   ├── App.jsx                 # Main application component
-│   │   ├── main.jsx                # Application entry point
-│   │   └── index.css               # Global styles
-│   ├── package.json
-│   ├── tailwind.config.js          # Tailwind configuration
-│   └── vite.config.js              # Vite configuration
-├── server/                          # Backend Node.js application
-│   ├── src/
-│   │   ├── controllers/            # Business logic controllers
-│   │   ├── middleware/             # Express middleware
-│   │   │   └── auth.js             # JWT authentication middleware
-│   │   ├── models/                 # MongoDB data models
-│   │   │   ├── User.js             # User model
-│   │   │   ├── Contact.js          # Contact model
-│   │   │   ├── Message.js          # Message model
-│   │   │   ├── Sequence.js         # Sequence model
-│   │   │   └── Template.js         # Template model
-│   │   ├── routes/                 # API route handlers
-│   │   │   ├── auth.js             # Authentication routes
-│   │   │   ├── onboarding.js       # Onboarding routes
-│   │   │   ├── contacts.js         # Contact management routes
-│   │   │   ├── inbox.js            # Inbox routes
-│   │   │   ├── sequences.js        # Sequence routes
-│   │   │   ├── templates.js        # Template routes
-│   │   │   └── whatsapp.js         # WhatsApp integration routes
-│   │   ├── utils/                  # Utility functions
-│   │   └── index.js                # Server entry point
-│   └── package.json
-└── README.md                        # This file
-```
-
-## 🚀 Getting Started
+## 🚀 Getting started
 
 ### Prerequisites
 
-- **Node.js** (v16 or higher)
-- **MongoDB** (local installation or cloud instance)
-- **npm** or **yarn** package manager
+- Node.js (16+ recommended)
+- MongoDB running locally (or update the connection string)
 
-### Installation
+### Install
 
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd whatsapp-crm
-   ```
+```bash
+cd WhatsApp-CRM
+npm run install:all
+```
 
-2. **Install backend dependencies**
-   ```bash
-   cd server
-   npm install
-   ```
+### Run (client + server together)
 
-3. **Install frontend dependencies**
-   ```bash
-   cd ../client
-   npm install
-   ```
+```bash
+cd WhatsApp-CRM
+npm run dev
+```
 
-4. **Environment Setup**
+- Client: `http://localhost:5173`
+- Server: `http://localhost:5000`
 
-   Create a `.env` file in the `server` directory:
-   ```env
-   PORT=5000
-   MONGODB_URI=mongodb://localhost:27017/whatsapp-crm
-   JWT_SECRET=your-super-secret-jwt-key
-   ```
+### Server environment
 
-5. **Start MongoDB**
-   Make sure MongoDB is running on your system.
+Create `server/.env`:
 
-### Running the Application
+```env
+PORT=5000
+MONGODB_URI=mongodb://localhost:27017/whatsapp-crm
+```
 
-1. **Start both frontend and backend simultaneously**
-   ```bash
-   npm run dev
-   ```
-   This will start:
-   - Backend server on http://localhost:5000
-   - Frontend application on http://localhost:5173 (or next available port)
+## 🔐 Dev OTP note (important)
 
-2. **Or run them separately:**
+This app **does not send real OTP** to your phone number (no external SMS/WhatsApp provider is used).
 
-   **Start the backend server**
-   ```bash
-   cd server
-   npm run dev
-   ```
-   Server will run on http://localhost:5000
+- When you reach onboarding Step 4, the OTP is mocked and shown as **Dev OTP** in the UI/toast.
+- Default OTP is commonly `123456`.
 
-   **Start the frontend application** (in a new terminal)
-   ```bash
-   cd client
-   npm run dev
-   ```
-   Application will run on http://localhost:5173 (or next available port)
+## 📡 API (high-level)
 
-3. **Open your browser**
-   Navigate to the frontend URL to use the application
-
-### Testing the Application
-
-1. **Register a new account** or use existing credentials
-2. **Complete the onboarding flow** (use OTP: `123456`)
-3. **Explore all features**:
-   - Create and manage message templates
-   - Build automated sequences with the 4-step wizard
-   - Add and organize contacts
-   - Manage conversations in the inbox
-4. **All data is persisted** in the local MongoDB database
-
-## 📡 API Endpoints
-
-### Authentication
-- `POST /api/auth/register` - User registration
-- `POST /api/auth/login` - User login
+### Auth
+- `POST /api/auth/register`
+- `POST /api/auth/login`
+- `GET /api/auth/me`
 
 ### Onboarding
-- `POST /api/onboarding/business-details` - Save business details
-- `POST /api/onboarding/industry` - Save industry information
-- `POST /api/onboarding/objectives` - Save business objectives
-- `POST /api/onboarding/send-otp` - Send OTP to WhatsApp number
-- `POST /api/onboarding/verify-otp` - Verify OTP code
+- `POST /api/onboarding/business-details`
+- `POST /api/onboarding/industry`
+- `POST /api/onboarding/objectives`
+- `POST /api/onboarding/send-otp`
+- `POST /api/onboarding/verify-otp`
 
-### Contacts
-- `GET /api/contacts` - Get all contacts
-- `POST /api/contacts` - Create new contact
-- `PUT /api/contacts/:id` - Update contact
-- `DELETE /api/contacts/:id` - Delete contact
+### WhatsApp (mocked)
+- `GET /api/whatsapp/home`
+- `GET /api/whatsapp/integration`
+- `POST /api/whatsapp/connect`
+- `PATCH /api/whatsapp/checklist`
+- `POST /api/whatsapp/sync`
+- `POST /api/whatsapp/send-test`
 
 ### Templates
-- `GET /api/templates` - Get all message templates
-- `POST /api/templates` - Create new template
-- `PUT /api/templates/:id` - Update template
-- `DELETE /api/templates/:id` - Delete template
+- `GET /api/templates` (supports `search`, `page`, `limit`)
+- `GET /api/templates/:id`
+- `POST /api/templates`
+- `DELETE /api/templates/:id`
 
 ### Sequences
-- `GET /api/sequences` - Get all sequences
-- `POST /api/sequences` - Create new sequence
-- `PUT /api/sequences/:id` - Update sequence
-- `DELETE /api/sequences/:id` - Delete sequence
+- `GET /api/sequences` (supports `page`, `limit`)
+- `GET /api/sequences/:id`
+- `POST /api/sequences`
+- `PUT /api/sequences/:id`
+- `DELETE /api/sequences/:id`
+- `PATCH /api/sequences/:id/toggle`
+- `POST /api/sequences/:id/submit`
+
+### Contacts
+- `GET /api/contacts` (supports `search`, `page`, `limit`)
+- `POST /api/contacts`
+- `DELETE /api/contacts/:id`
+- `GET /api/contacts/lists`
+- `POST /api/contacts/lists`
+- `POST /api/contacts/seed`
 
 ### Inbox
-- `GET /api/inbox` - Get all conversations
-- `POST /api/inbox` - Send new message
-- `PUT /api/inbox/:id` - Update message status
+- `GET /api/inbox/conversations`
+- `GET /api/inbox/conversations/:id/messages`
+- `POST /api/inbox/conversations/:id/messages`
+- `POST /api/inbox/seed`
 
-## 🔧 Development
+## 🧪 Quick test flow
 
-### Available Scripts
-
-#### Client
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run preview` - Preview production build
-
-#### Server
-- `npm run dev` - Start development server with nodemon
-- `npm start` - Start production server
-
-### Code Style
-
-- **Frontend**: Modern React with hooks, functional components
-- **Backend**: Express.js with async/await patterns
-- **Database**: MongoDB with Mongoose ODM
-- **Styling**: Tailwind CSS utility classes
-
-## 🔒 Security Features
-
-- JWT-based authentication
-- Password hashing (to be implemented)
-- CORS protection
-- Input validation
-- Secure API endpoints
-
-## 🚧 Current Status
-
-### ✅ Completed Features
-- **User Authentication**: Complete JWT-based registration and login system
-- **Onboarding Flow**: Full 4-step business setup with OTP verification
-- **Dashboard**: Comprehensive overview with module navigation
-- **Contact Management**: Full CRUD operations, search, tagging, and contact lists
-- **Message Templates**: Complete template management with live preview, categories, and variable support
-- **Automated Sequences**: Advanced 4-step sequence builder (Basic Info → Templates → Recipients → Schedule)
-- **Inbox Management**: Real-time conversation management with message threads, search, and filters
-- **Modern UI**: Responsive interface with Tailwind CSS and React components
-- **Database Models**: Complete MongoDB schemas for all entities
-- **API Endpoints**: Full REST API with authentication and business logic
-- **Mock Data**: Comprehensive mock data for all features (ready for real WhatsApp API integration)
-
-### 🔄 Ready for Integration
-- **WhatsApp Business API**: Mock implementation ready for real API integration
-- **Real-time Messaging**: WebSocket-ready architecture for live messaging
-- **Campaign Automation**: Sequence execution logic ready for production
-
-### 📋 Future Enhancements
-- Multi-user support and role-based permissions
-- Advanced analytics and reporting dashboard
-- Message scheduling and bulk operations
-- Customer segmentation and targeting
-- Performance optimization and caching
-- Production deployment configurations
-
-## 🎯 Key Features Implemented
-
-### 📝 Message Templates
-- **Full CRUD Operations**: Create, read, update, and delete message templates
-- **Live Preview**: Real-time preview of templates with variable substitution
-- **Categories**: Template categorization (MARKETING, UTILITY)
-- **Variable Support**: Dynamic content with `{variable}` syntax
-- **Form Validation**: Comprehensive validation for template creation and editing
-
-### 🔄 Automated Sequences
-- **4-Step Wizard**: Intuitive step-by-step sequence creation
-  - **Step 1**: Basic information and sequence settings
-  - **Step 2**: Template selection and delay configuration
-  - **Step 3**: Recipient management (contact lists or manual)
-  - **Step 4**: Scheduling options (immediate or custom date/time)
-- **Template Integration**: Link multiple templates with custom delays
-- **Recipient Management**: Support for contact lists and manual recipient entry
-- **Scheduling**: Flexible scheduling with timezone support
-
-### 👥 Contact Management
-- **Contact CRUD**: Complete contact database management
-- **Search & Filter**: Real-time search across names, numbers, and emails
-- **Tagging System**: Custom tags for contact organization
-- **Contact Lists**: Group contacts into manageable lists
-- **Import/Export**: Ready for bulk contact operations
-
-### 💬 Inbox Management
-- **Conversation Threads**: Organized message threads with contact details
-- **Real-time Simulation**: Mock real-time messaging with status indicators
-- **Search & Filters**: Advanced filtering (all, unread, archived conversations)
-- **Message Status**: Delivery status tracking (sending, sent, delivered, read)
-- **Archive System**: Conversation archiving and unarchiving functionality
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## 📞 Support
-
-For support or questions, please open an issue in the repository or contact the development team.
-
----
-
-**Note**: This is a fully functional WhatsApp CRM system with complete frontend and backend implementation. All major features are working with mock data. Use OTP code `123456` for testing the verification process. Ready for real WhatsApp Business API integration.</content>
-<parameter name="filePath">README.md
+1. Open `http://localhost:5173`
+2. Register → Login
+3. Complete onboarding (use Dev OTP shown)
+4. Go through:
+   - `/whatsapp/home` and toggle checklist items (stored in DB)
+   - `/templates` create templates and see simulated status
+   - `/sequences` create + submit + toggle
+   - `/inbox` send message and see auto reply
+   - `/contacts` search/paginate/delete
